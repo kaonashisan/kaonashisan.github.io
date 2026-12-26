@@ -8,11 +8,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
-:root{color-scheme:light;--snow:#f8eeea;--ink:#46303d;--plum:#74506a;--blush:#f6cdb8;--line:#dcc5c6;--sage:#3d6a5b;--serif:"Newsreader",Georgia,serif}
+:root{color-scheme:light;--snow:#f4ebe4;--ink:#263a42;--plum:#2a4c57;--blush:#f4cdbd;--line:#d9c5bd;--sage:#2f6a66;--serif:"Newsreader",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--snow);color:var(--ink);font:400 17px/1.5 "Figtree",system-ui,sans-serif;overflow-x:clip}
-header{position:relative;background:linear-gradient(#59456a,#8d6480 48%,#d39a98 78%,#f0bfa4);color:#fff;text-align:center;overflow:hidden}
+header{position:relative;background:linear-gradient(#674c50,#8a6766 48%,#b89089 78%,#dcbcb0);color:#fff;text-align:center;overflow:hidden}
 .lights{display:block;width:100%;height:64px}
 .glow{animation:glow 4s infinite alternate ease-in-out}
 @keyframes glow{from{opacity:1}to{opacity:.45}}
@@ -23,7 +23,7 @@ header p{max-width:25em;margin:12px auto 0;padding:0 24px;text-wrap:pretty}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 main{position:relative;z-index:2;width:min(100% - 32px,440px);margin:auto;padding-bottom:72px}
 /* clue bubble: taps pass through it to the squares behind */
-#now{position:absolute;z-index:2;left:0;top:0;margin:0;width:max-content;max-width:min(290px,100%);padding:8px 14px 9px;border-radius:12px;background:var(--plum);color:#fff;font:400 18px/1.22 var(--serif);text-align:center;text-wrap:balance;pointer-events:none;box-shadow:0 4px 14px #46303d40}
+#now{position:absolute;z-index:2;left:0;top:0;margin:0;width:max-content;max-width:min(290px,100%);padding:8px 14px 9px;border-radius:12px;background:var(--plum);color:#fff;font:400 18px/1.22 var(--serif);text-align:center;text-wrap:balance;pointer-events:none;box-shadow:0 4px 14px #263a4240}
 #now::after{content:"";position:absolute;left:var(--tip);top:100%;margin:-1px 0 0 -8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--plum)}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #board{position:relative;margin-top:76px}
@@ -32,33 +32,38 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 #type{position:absolute;left:0;top:30%;width:100%;height:40px;opacity:0;border:0;padding:0;font-size:16px;pointer-events:none;caret-color:transparent}
 .c{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:#fff;padding:5px 0 0;font:500 clamp(19px,5.4vw,25px)/1 "Figtree",system-ui,sans-serif;display:grid;place-items:center;transition:background .2s;user-select:none;-webkit-user-select:none}
 .c b{position:absolute;left:4px;top:3px;font:500 11px/1 "Figtree",sans-serif;color:var(--plum)}
-.c i{position:absolute;right:4px;bottom:3px;font:600 11px/1 "Figtree",sans-serif;color:#94503a}
+.c i{position:absolute;right:4px;bottom:3px;font:600 11px/1 "Figtree",sans-serif;color:#a3372b}
 .c.key{background:var(--blush);border-color:#e6b29a}
-.c.on{background:#ecdce5;border-color:#c9a9bd}.c.on.key{background:#f3bda6;border-color:#d1957e}
+.c.on{background:#d8e4e5;border-color:#9fbabd}.c.on.key{background:#efb09c;border-color:#d1957e}
 .c.good{color:var(--sage)}
 .c.at{box-shadow:0 0 0 2px var(--plum)}
 #gift{text-align:center;margin-top:108px}
+/* red ribbon: from the robin's beak, behind the squares, to the bow */
+.rb{fill:none;stroke:#c5352d;stroke-width:8;stroke-linecap:round;vector-effect:non-scaling-stroke}.rb.hi{stroke:#e8705c;stroke-width:2}
+#thread{position:absolute;z-index:-1;left:0;top:-76px;width:100%;height:calc(100% + 157px);pointer-events:none}
+.bird{position:absolute;right:0;bottom:43px;width:92px;height:60px}
+#pair{width:min(270px,70vw);height:auto;flex:none;overflow:visible}
 /* the present: lid with a bow, ribbon down the box, card in front */
-#lid{position:relative;z-index:1;height:46px;border-radius:7px;background:linear-gradient(90deg,transparent calc(50% - 17px),#f6cdb8 0 calc(50% + 17px),transparent 0),linear-gradient(#93597a,#7f4a69);box-shadow:0 5px 0 #0000001f;transform-origin:100% 100%;transition:transform .6s ease-in}
-#lid svg{position:absolute;left:50%;bottom:45px;width:160px;height:70px;margin-left:-80px}
-#box{margin:0 9px;padding:28px 13px 26px;border-radius:0 0 10px 10px;background:linear-gradient(90deg,transparent calc(50% - 17px),#efbfa9 0 calc(50% + 17px),transparent 0),linear-gradient(90deg,#a2688a,#8d5576)}
-#card{background:#fffaf7;border-radius:10px;padding:16px 12px 14px;box-shadow:0 3px 12px #46303d33}
+#lid{position:relative;z-index:1;height:46px;border-radius:7px;background:linear-gradient(90deg,transparent calc(50% - 17px),#c5352d 0 calc(50% + 17px),transparent 0),linear-gradient(#a07a78,#8a6564);box-shadow:0 5px 0 #0000001f;transform-origin:100% 100%;transition:transform .6s ease-in}
+#lid svg:not(.bird){position:absolute;left:50%;bottom:45px;width:160px;height:70px;margin-left:-80px}
+#box{margin:0 9px;padding:28px 13px 26px;border-radius:0 0 10px 10px;background:linear-gradient(90deg,transparent calc(50% - 17px),#b52e27 0 calc(50% + 17px),transparent 0),linear-gradient(90deg,#b08a86,#997270)}
+#card{background:#fffaf7;border-radius:10px;padding:16px 12px 14px;box-shadow:0 3px 12px #263a4233}
 #gift h2{font-size:30px;margin-bottom:14px}
 .opening #lid{transform:translateY(-60px) rotate(11deg)}
 #out{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-bottom:14px}
 #out .c{cursor:default;aspect-ratio:.74;padding:0 0 11px}#out i{right:0;left:0;bottom:4px}
 form{display:flex;gap:8px}
-#pw{flex:1;height:52px;border:1px solid #c9a9bd;border-radius:12px;background:#fff;color:var(--ink);font:400 17px "Figtree",sans-serif;padding:0 16px}
-#pw::placeholder{color:#86707c}
+#pw{flex:1;height:52px;border:1px solid #9fbabd;border-radius:12px;background:#fff;color:var(--ink);font:400 17px "Figtree",sans-serif;padding:0 16px}
+#pw::placeholder{color:#66767c}
 #go{height:52px;border:0;border-radius:12px;background:var(--plum);color:#fff;font-weight:600;padding:0 20px}
-#go:hover{background:#5f3f57}
+#go:hover{background:#1d3a44}
 :is(button,a,#pw):focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 #gift #msg:empty{margin:0}#gift #msg{margin:10px auto 0;line-height:1.35}
-#win{position:fixed;inset:0;z-index:3;overflow:auto;background:linear-gradient(#4b3a5c,#855d7a 65%,#c98f92);color:#fff;text-align:center}
+#win{position:fixed;inset:0;z-index:3;overflow:auto;background:linear-gradient(#5e4548,#846362 65%,#a57f7a);color:#fff;text-align:center}
 #win>div{min-height:calc(100% - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 16px 64px}
 #win h2{font-size:clamp(38px,8vw,56px);outline:0}
 #win p{margin:0;max-width:26em}
-#vid{--w:min(100vw - 32px,720px,95vh);width:var(--w);height:calc(var(--w)*.5625);flex:none;background:#36293f;border-radius:14px;overflow:hidden;margin-top:10px}
+#vid{--w:min(100vw - 32px,720px,95vh);width:var(--w);height:calc(var(--w)*.5625);flex:none;background:#263a42;border-radius:14px;overflow:hidden;margin-top:10px}
 #vid iframe{display:block;width:100%;height:100%;border:0}
 #play{background:#fff;color:var(--ink);font-weight:600;text-decoration:none;padding:14px 28px;border-radius:12px;margin-top:8px}
 #back{background:none;border:0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
@@ -73,13 +78,14 @@ form{display:flex;gap:8px}
 <h1>Boldog karácsonyt!</h1>
 <p>Az ajándékodhoz töltsd ki a keresztrejtvényt.</p>
 <svg id="scene" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><g id="t"><path d="M-4 0h8v-14h-8Z" fill="#5b4152"/><path d="M0-112Q8-86 24-74Q14-74 12-73Q20-52 35-42Q25-41 20-42Q28-22 44-10Q0 0-44-10Q-28-22-20-42Q-25-41-35-42Q-20-52-12-73Q-14-74-24-74Q-8-86 0-112Z" fill="#5a5a6c"/><path d="M0-112Q-8-86-24-74Q-12-78-6-86Q-2-94 0-112ZM-12-73Q-20-52-35-42Q-18-46-10-56Q-8-64-12-73ZM-20-42Q-28-22-44-10Q-22-15-12-26Q-12-36-20-42Z" fill="#f3dcd9"/></g>
+<defs><g id="t"><path d="M-4 0h8v-14h-8Z" fill="#4a3535"/><path d="M0-112Q8-86 24-74Q14-74 12-73Q20-52 35-42Q25-41 20-42Q28-22 44-10Q0 0-44-10Q-28-22-20-42Q-25-41-35-42Q-20-52-12-73Q-14-74-24-74Q-8-86 0-112Z" fill="#2b525c"/><path d="M0-112Q-8-86-24-74Q-12-78-6-86Q-2-94 0-112ZM-12-73Q-20-52-35-42Q-18-46-10-56Q-8-64-12-73ZM-20-42Q-28-22-44-10Q-22-15-12-26Q-12-36-20-42Z" fill="#efe0d8"/></g>
+<g id="r"><path d="M-40-54L-86-82L-77-84L-74-91L-32-68Z" fill="#33413f"/><path d="M-6-14L-9 0M-19 1L-9 0L1 2M14-14L17 0M7 1L17 0L28 2" fill="none" stroke="#1d3138" stroke-width="3" stroke-linecap="round"/><path d="M-44-52C-44-24-22-12 2-12C28-12 44-28 44-56C44-80 30-92 12-92C-12-92-44-76-44-52Z" fill="#efe4da"/><path d="M-45-54C-44-28-28-14-6-12C-2-30-10-46-24-58Z" fill="#d98a55"/><path d="M12-80C26-86 41-76 44-60C46-46 41-34 35-27L30-31L25-24L20-30L14-25L10-32C4-46 4-68 12-80Z" fill="#c5352d"/><path d="M43-71C41-88 27-98 10-98C-14-98-34-80-52-57C-40-49-26-47-14-51C-1-56 2-70 14-77C24-82 35-79 43-71Z" fill="#23424c"/><path d="M-14-60C-32-60-50-48-62-33C-44-32-24-36-12-48Z" fill="#a9502f"/><path d="M-20-54L-52-39M-18-49L-44-36M-24-58L-56-42" stroke="#1d3138" stroke-width="2.200"/><path d="M42-78L66-83L43-67Z" fill="#1d3138"/><path d="M-8-88l-9 7M4-93l-9 6M-20-78l-9 8M-4-78l-9 7M14-92l-8 5M-16-66l-9 6" stroke="#6f949a" stroke-width="1.500" stroke-linecap="round"/><path d="M16-62l-2 9M25-56l-2 9M34-58l-1 9M18-46l-2 8M28-42l-2 8M37-46l-2 8" stroke="#e88a74" stroke-width="1.500" stroke-linecap="round"/><path d="M-30-40l4 9M-20-34l4 9M-24-48l4 8M2-34l2 9M-4-44l2 8M10-22l2 6" stroke="#a98f80" stroke-width="1.300" stroke-linecap="round"/><circle cx="28" cy="-75" r="7" fill="#fffaf5"/><circle cx="29" cy="-75" r="3.600" fill="#14242a"/><circle cx="30.200" cy="-76.200" r="1.100" fill="#fff"/></g>
 <radialGradient id="w"><stop stop-color="#ffd998" stop-opacity=".75"/><stop offset="1" stop-color="#ffd998" stop-opacity="0"/></radialGradient></defs>
 <circle cx="455" cy="112" r="34" fill="#fde6d2"/>
-<path d="M0 190Q170 90 350 172Q520 78 720 168Q900 92 1200 176V330H0Z" fill="#c08c99"/>
-<path d="M0 232Q240 150 520 222Q800 156 1200 226V330H0Z" fill="#dbb0b1"/>
+<path d="M0 190Q170 90 350 172Q520 78 720 168Q900 92 1200 176V330H0Z" fill="#b28d8b"/>
+<path d="M0 232Q240 150 520 222Q800 156 1200 226V330H0Z" fill="#cfafa9"/>
 <g opacity=".62"><use href="#t" transform="translate(120 214)scale(.5)"/><use href="#t" transform="translate(168 208)scale(.62)"/><use href="#t" transform="translate(395 208)scale(.5)"/><use href="#t" transform="translate(910 204)scale(.58)"/><use href="#t" transform="translate(950 206)scale(.44)"/></g>
-<path d="M0 262Q300 214 640 256T1200 246V330H0Z" fill="#eed3cf"/>
+<path d="M0 262Q300 214 640 256T1200 246V330H0Z" fill="#e6d0c8"/>
 <circle cx="700" cy="232" r="96" fill="url(#w)"/>
 <path d="M724 148q-10-14 2-26t0-28" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
 <path d="M716 154h17v36h-17Z" fill="#6d4c56"/><path d="M713 149h23v8h-23Z" fill="#fff6f1"/>
@@ -87,13 +93,14 @@ form{display:flex;gap:8px}
 <path d="M700 148L768 204Q762 211 754 206L700 164L646 206Q638 211 632 204Z" fill="#fff6f1"/><path d="M700 164L750 203H650Z" fill="#7d555b"/>
 <path d="M664 214h22v22h-22ZM730 214h13v20h-13Z" fill="#ffdc9c"/><path d="M675 214v22M664 225h22M736.500 214v20" stroke="#744d54" stroke-width="2.500"/><path d="M698 260v-34q9-9 18 0v34Z" fill="#54394a"/>
 <use href="#t" transform="translate(612 266)scale(.92)"/><use href="#t" transform="translate(575 272)scale(.66)"/><use href="#t" transform="translate(806 264)scale(.76)"/><use href="#t" transform="translate(250 268)scale(1.050)"/><use href="#t" transform="translate(196 274)scale(.74)"/><use href="#t" transform="translate(1040 268)scale(1.100)"/><use href="#t" transform="translate(1098 274)scale(.78)"/>
-<path d="M0 296Q260 252 600 286T1200 280V332H0Z" fill="#f8eeea"/>
+<path d="M0 296Q260 252 600 286T1200 280V332H0Z" fill="#f4ebe4"/>
+<path class="rb" d="M528 176C512 196 530 220 553 210C600 186 632 226 612 262C600 284 600 304 600 332"/><path class="rb hi" d="M528 176C512 196 530 220 553 210C600 186 632 226 612 262C600 284 600 304 600 332"/><use href="#r" transform="translate(478 306)scale(1.150)"/>
 </svg>
 </header>
 <main>
-<div id="board"><input id="type" aria-label="Betűk beírása a kijelölt szóba" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next"><div id="grid"></div><p id="now" aria-live="polite"></p></div>
+<div id="board"><svg id="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="rb" d="M50 0C50 11 18 9 18 24S25 46 19 58S84 70 80 82S50 86 50 100"/><path class="rb hi" d="M50 0C50 11 18 9 18 24S25 46 19 58S84 70 80 82S50 86 50 100"/></svg><input id="type" aria-label="Betűk beírása a kijelölt szóba" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next"><div id="grid"></div><p id="now" aria-live="polite"></p></div>
 <section id="gift">
-<div id="lid"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M78 56Q36 66 20 44T34 8Q62 6 80 52Q98 6 126 8T140 44T82 56Z" fill="#f6cdb8"/><path d="M76 52Q44 54 34 40T42 20Q60 22 76 52ZM84 52Q116 54 126 40T118 20Q100 22 84 52Z" fill="#dc9f8b"/><path d="M68 42h24q5 0 5 6v22H63V48q0-6 5-6Z" fill="#fbe0d2"/></svg></div>
+<div id="lid"><svg class="bird" viewBox="-70 -100 160 104" aria-hidden="true"><use href="#r" transform="scale(-1 1)"/></svg><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M78 56Q36 66 20 44T34 8Q62 6 80 52Q98 6 126 8T140 44T82 56Z" fill="#cf3d32"/><path d="M76 52Q44 54 34 40T42 20Q60 22 76 52ZM84 52Q116 54 126 40T118 20Q100 22 84 52Z" fill="#9f2620"/><path d="M68 42h24q5 0 5 6v22H63V48q0-6 5-6Z" fill="#e0523f"/></svg></div>
 <div id="box"><div id="card">
 <h2>Megfejtés</h2>
 <div id="out" aria-label="A színes kockák betűi"></div>
@@ -104,7 +111,8 @@ form{display:flex;gap:8px}
 </main>
 <section id="win" role="dialog" aria-modal="true" aria-labelledby="wt" hidden>
 <svg class="lights" aria-hidden="true"></svg>
-<div><h2 id="wt" tabindex="-1">Jó ünneplést!</h2>
+<div><svg id="pair" viewBox="0 0 340 170" aria-hidden="true"><ellipse cx="170" cy="85" rx="166" ry="82" fill="#f4ebe4"/><path class="rb" d="M126 40C134 62 156 58 172 50C194 40 196 74 184 96S150 126 158 148S196 158 204 142"/><path class="rb hi" d="M126 40C134 62 156 58 172 50C194 40 196 74 184 96S150 126 158 148S196 158 204 142"/><use href="#r" transform="translate(84 126)scale(.780)"/><use href="#r" transform="translate(262 146)scale(-1.080 1.080)"/></svg>
+<h2 id="wt" tabindex="-1">Jó ünneplést!</h2>
 <p>Muhahaha.</p>
 <div id="vid"><div id="yt"></div></div>
 <p id="tap" role="status" hidden>Koppints a videóra, és indul a zene.</p>
@@ -174,7 +182,7 @@ $('pw').oninput=()=>$('msg').textContent='';
 function lights(s){const w=s.clientWidth;if(!w)return;const n=Math.max(2,Math.round(w/260)),L=w/n;let p='M0 4',b='';
   for(let i=0;i<n;i++){p+=`Q${(i+.5)*L} 58 ${(i+1)*L} 4`;for(let j=0;j<6;j++){const t=(j+.5)/6,x=(i+t)*L,y=8+2*t*(1-t)*54,k=i*6+j;
     b+=`<g class="glow" style="animation-delay:${-(k*2.3%8)}s"><circle cx="${x}" cy="${y}" r="13" fill="#ffd79a" opacity=".2"/><circle cx="${x}" cy="${y}" r="7" fill="#ffd79a" opacity=".3"/><circle cx="${x}" cy="${y}" r="3" fill="#fff1d6"/></g>`}}
-  s.innerHTML=`<path d="${p}" fill="none" stroke="#3f3150" stroke-width="1.5"/>`+b}
+  s.innerHTML=`<path d="${p}" fill="none" stroke="#263a42" stroke-width="1.5"/>`+b}
 const ro=new ResizeObserver(es=>es.forEach(e=>lights(e.target)));document.querySelectorAll('.lights').forEach(s=>ro.observe(s));
 // snow
 const cv=$('snow'),g=cv.getContext('2d');let W=0,H=0;const fl=Array.from({length:130},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2,s:Math.random()*6}));
