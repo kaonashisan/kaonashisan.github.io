@@ -54,6 +54,17 @@ form{display:flex;gap:8px}
 #go:hover{background:#5f3f57}
 :is(button,a,#pw):focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 #gift #msg:empty{margin:0}#gift #msg{margin:10px auto 0;line-height:1.35}
+#win{position:fixed;inset:0;z-index:3;overflow:auto;background:linear-gradient(#4b3a5c,#855d7a 65%,#c98f92);color:#fff;text-align:center}
+#win>div{min-height:calc(100% - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 16px 64px}
+#win h2{font-size:clamp(38px,8vw,56px);outline:0}
+#win p{margin:0;max-width:26em}
+#vid{--w:min(100vw - 32px,720px,95vh);width:var(--w);height:calc(var(--w)*.5625);flex:none;background:#36293f;border-radius:14px;overflow:hidden;margin-top:10px}
+#vid iframe{display:block;width:100%;height:100%;border:0}
+#play{background:#fff;color:var(--ink);font-weight:600;text-decoration:none;padding:14px 28px;border-radius:12px;margin-top:8px}
+#back{background:none;border:0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#win :focus-visible{outline-color:#fff}
+.party #snow{z-index:4}
+.party{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -91,8 +102,17 @@ form{display:flex;gap:8px}
 </div></div>
 </section>
 </main>
+<section id="win" role="dialog" aria-modal="true" aria-labelledby="wt" hidden>
+<svg class="lights" aria-hidden="true"></svg>
+<div><h2 id="wt" tabindex="-1">Jó ünneplést!</h2>
+<p>Muhahaha.</p>
+<div id="vid"><div id="yt"></div></div>
+<p id="tap" role="status" hidden>Koppints a videóra, és indul a zene.</p>
+<a id="play" target="_blank" rel="noopener" hidden>Indulhat a zene</a>
+<button id="back">Vissza a rejtvényhez</button></div>
+</section>
 <script>{
-const $=i=>document.getElementById(i),D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyJ3IjogW1siS0FLQcOTIiwgMiwgMywgMCwgIkZvcnLDsywgY3Nva2lzIGl0YWwiXSwgWyJDSVRST00iLCA0LCAyLCAwLCAiU2F2YW55w7osIHPDoXJnYSBnecO8bcO2bGNzIl0sIFsiU0FQS0EiLCA2LCAwLCAwLCAiVMOpbGVuIGEgZmVqZWRyZSBow7p6b2QiXSwgWyJNSUtVTMOBUyIsIDAsIDAsIDEsICJEZWNlbWJlciA2LcOhbiBjc29raXQgcmVqdCBhIGNzaXptw6FkYmEiXSwgWyJaT0tOSSIsIDAsIDMsIDEsICJMw6FicmEgdmFsw7MsIMOpcyBrYXLDoWNzb255cmEgaXMgbWluZGlnIGthcHN6IGVneSBww6FyYXQiXSwgWyJDVUtPUiIsIDAsIDUsIDEsICJFdHTFkWwgw6lkZXMgYSBzw7x0ZW3DqW55Il0sIFsiREnDkyIsIDAsIDcsIDEsICJBIGJlamdsaSBlZ3lpayBrbGFzc3ppa3VzIHTDtmx0ZWzDqWtlIl0sIFsiQ0lQxZAiLCA0LCAyLCAxLCAiTMOhYmJlbGksIGRlIG5lbSBjc2l6bWEiXSwgWyJURUEiLCA0LCA0LCAxLCAiRm9ycsOzIGl0YWwsIGZpbHRlcmLFkWwgaXMga8Opc3rDvGwiXSwgWyJNw4FLIiwgNCwgNywgMSwgIkFwcsOzLCBzw7Z0w6l0IG1hZywgZXogaXMgYmVqZ2xpYmUgdmFsw7MiXV0sICJrIjogW1syLCAzXSwgWzYsIDRdLCBbNCwgMF0sIFs1LCA3XSwgWzAsIDVdLCBbNiwgMF0sIFsxLCAzXSwgWzQsIDddXSwgInAiOiAia2FsYWNzb20ifQ=="),c=>c.charCodeAt(0))));
+const $=i=>document.getElementById(i),D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyJ3IjogW1siS0FLQcOTIiwgMiwgMywgMCwgIkZvcnLDsywgY3Nva2lzIGl0YWwiXSwgWyJDSVRST00iLCA0LCAyLCAwLCAiU2F2YW55w7osIHPDoXJnYSBnecO8bcO2bGNzIl0sIFsiU0FQS0EiLCA2LCAwLCAwLCAiVMOpbGVuIGEgZmVqZWRyZSBow7p6b2QiXSwgWyJNSUtVTMOBUyIsIDAsIDAsIDEsICJEZWNlbWJlciA2LcOhbiBjc29raXQgcmVqdCBhIGNzaXptw6FkYmEiXSwgWyJaT0tOSSIsIDAsIDMsIDEsICJMw6FicmEgdmFsw7MsIMOpcyBrYXLDoWNzb255cmEgaXMgbWluZGlnIGthcHN6IGVneSBww6FyYXQiXSwgWyJDVUtPUiIsIDAsIDUsIDEsICJFdHTFkWwgw6lkZXMgYSBzw7x0ZW3DqW55Il0sIFsiREnDkyIsIDAsIDcsIDEsICJBIGJlamdsaSBlZ3lpayBrbGFzc3ppa3VzIHTDtmx0ZWzDqWtlIl0sIFsiQ0lQxZAiLCA0LCAyLCAxLCAiTMOhYmJlbGksIGRlIG5lbSBjc2l6bWEiXSwgWyJURUEiLCA0LCA0LCAxLCAiRm9ycsOzIGl0YWwsIGZpbHRlcmLFkWwgaXMga8Opc3rDvGwiXSwgWyJNw4FLIiwgNCwgNywgMSwgIkFwcsOzLCBzw7Z0w6l0IG1hZywgZXogaXMgYmVqZ2xpYmUgdmFsw7MiXV0sICJrIjogW1syLCAzXSwgWzYsIDRdLCBbNCwgMF0sIFs1LCA3XSwgWzAsIDVdLCBbNiwgMF0sIFsxLCAzXSwgWzQsIDddXSwgInAiOiAia2FsYWNzb20iLCAidSI6ICJodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PWRRdzR3OVdnWGNRIn0="),c=>c.charCodeAt(0))));
 const strip=s=>s.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cells=new Map(),id=(r,c)=>r*8+c;
 const words=D.w.map(([w,r,c,d,q])=>({d,q,ids:[...w].map((a,i)=>{const k=id(r+(d?i:0),c+(d?0:i));cells.set(k,{a,v:''});return k})}));
@@ -137,9 +157,17 @@ function go(n){cur=words[(words.indexOf(cur)+n+words.length)%words.length];at=cu
 ty.onkeydown=e=>{const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
   if(e.key==='Enter'){e.preventDefault();go(1)}else if(e.key===' '){e.preventDefault();turn(at);paint()}
   else if(m){e.preventDefault();const t=at+m;if(cells.has(t)&&(Math.abs(m)===8||t>>3===at>>3)){cur=words.find(w=>w.ids.includes(t)&&w.ids.includes(at))||words.find(w=>w.ids.includes(t));at=t;paint()}}};
-// Coming back with the browser's back button closes the present again
-addEventListener('pageshow',()=>$('gift').classList.remove('opening'));
-$('f').onsubmit=e=>{e.preventDefault();if(strip($('pw').value)===D.p){document.activeElement?.blur();$('gift').classList.add('opening');setTimeout(()=>location.href='../for-you/',still?0:650);return}
+$('play').href=D.u;
+// The official player loads in advance, so the tap on Kinyitom can start it at once
+let yt=null,ready=false,playing=false,failed=false,late=0;
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:new URL(D.u).searchParams.get('v'),playerVars:{playsinline:1,rel:0},
+  events:{onReady:()=>{ready=true;if(!$('win').hidden)yt.playVideo()},onError:noVideo,onStateChange:e=>{playing=e.data===1;if(playing){$('tap').hidden=true;clearTimeout(late)}}}})};
+function noVideo(){failed=true;$('vid').hidden=true;$('tap').hidden=true;$('play').hidden=false}
+const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=noVideo;document.head.append(api);
+function reveal(){document.activeElement?.blur();$('win').hidden=false;document.body.classList.add('party');flakes=still?60:130;
+  if(ready&&!failed)yt.playVideo();$('wt').focus();clearTimeout(late);late=setTimeout(()=>{if(playing||failed)return;if(ready)$('tap').hidden=false;else noVideo()},3000)}
+$('back').onclick=()=>{clearTimeout(late);if(ready)yt.pauseVideo();$('win').hidden=true;$('gift').classList.remove('opening');document.body.classList.remove('party');flakes=60};
+$('f').onsubmit=e=>{e.preventDefault();if(strip($('pw').value)===D.p){document.activeElement?.blur();$('gift').classList.add('opening');setTimeout(reveal,still?0:650);return}
   tries++;$('msg').textContent=tries<2?'Ez még nem az. Nézd meg újra a színes kockákat.':'Segítek: „Kis karácsony, nagy karácsony, kisült-e már a…?”'};
 $('pw').oninput=()=>$('msg').textContent='';
 // fairy lights
