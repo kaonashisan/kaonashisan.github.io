@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karácsonyi keresztrejtvény</title>
+<meta property="og:title" content="Boldog karácsonyt!">
+<meta property="og:description" content="Az ajándékodhoz töltsd ki a keresztrejtvényt.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{color-scheme:light;--snow:#f8eeea;--ink:#46303d;--plum:#74506a;--blush:#f6cdb8;--line:#dcc5c6;--sage:#3d6a5b;--serif:"Newsreader",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--snow);color:var(--ink);font:400 17px/1.5 "Figtree",system-ui,sans-serif;overflow-x:clip}
+header{position:relative;background:linear-gradient(#59456a,#8d6480 48%,#d39a98 78%,#f0bfa4);color:#fff;text-align:center;overflow:hidden}
+.lights{display:block;width:100%;height:64px}
+.glow{animation:glow 4s infinite alternate ease-in-out}
+@keyframes glow{from{opacity:1}to{opacity:.45}}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,8vw,58px);padding:10px 20px 0}
+header p{max-width:25em;margin:12px auto 0;padding:0 24px;text-wrap:pretty}
+#scene{display:block;width:100%;height:clamp(190px,30vw,330px);margin-top:-14px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;width:min(100% - 32px,440px);margin:auto;padding-bottom:72px}
+/* clue bubble: taps pass through it to the squares behind */
+#now{position:absolute;z-index:2;left:0;top:0;margin:0;width:max-content;max-width:min(290px,100%);padding:8px 14px 9px;border-radius:12px;background:var(--plum);color:#fff;font:400 18px/1.22 var(--serif);text-align:center;text-wrap:balance;pointer-events:none;box-shadow:0 4px 14px #46303d40}
+#now::after{content:"";position:absolute;left:var(--tip);top:100%;margin:-1px 0 0 -8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--plum)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#board{position:relative;margin-top:76px}
+#grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+/* one field for the whole grid: focus never moves between squares, so phones have nothing to scroll to */
+#type{position:absolute;left:0;top:30%;width:100%;height:40px;opacity:0;border:0;padding:0;font-size:16px;pointer-events:none;caret-color:transparent}
+.c{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:#fff;padding:5px 0 0;font:500 clamp(19px,5.4vw,25px)/1 "Figtree",system-ui,sans-serif;display:grid;place-items:center;transition:background .2s;user-select:none;-webkit-user-select:none}
+.c b{position:absolute;left:4px;top:3px;font:500 11px/1 "Figtree",sans-serif;color:var(--plum)}
+.c i{position:absolute;right:4px;bottom:3px;font:600 11px/1 "Figtree",sans-serif;color:#94503a}
+.c.key{background:var(--blush);border-color:#e6b29a}
+.c.on{background:#ecdce5;border-color:#c9a9bd}.c.on.key{background:#f3bda6;border-color:#d1957e}
+.c.good{color:var(--sage)}
+.c.at{box-shadow:0 0 0 2px var(--plum)}
+#gift{text-align:center;margin-top:108px}
+/* the present: lid with a bow, ribbon down the box, card in front */
+#lid{position:relative;z-index:1;height:46px;border-radius:7px;background:linear-gradient(90deg,transparent calc(50% - 17px),#f6cdb8 0 calc(50% + 17px),transparent 0),linear-gradient(#93597a,#7f4a69);box-shadow:0 5px 0 #0000001f;transform-origin:100% 100%;transition:transform .6s ease-in}
+#lid svg{position:absolute;left:50%;bottom:45px;width:160px;height:70px;margin-left:-80px}
+#box{margin:0 9px;padding:28px 13px 26px;border-radius:0 0 10px 10px;background:linear-gradient(90deg,transparent calc(50% - 17px),#efbfa9 0 calc(50% + 17px),transparent 0),linear-gradient(90deg,#a2688a,#8d5576)}
+#card{background:#fffaf7;border-radius:10px;padding:16px 12px 14px;box-shadow:0 3px 12px #46303d33}
+#gift h2{font-size:30px;margin-bottom:14px}
+.opening #lid{transform:translateY(-60px) rotate(11deg)}
+#out{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-bottom:14px}
+#out .c{cursor:default;aspect-ratio:.74;padding:0 0 11px}#out i{right:0;left:0;bottom:4px}
+form{display:flex;gap:8px}
+#pw{flex:1;height:52px;border:1px solid #c9a9bd;border-radius:12px;background:#fff;color:var(--ink);font:400 17px "Figtree",sans-serif;padding:0 16px}
+#pw::placeholder{color:#86707c}
+#go{height:52px;border:0;border-radius:12px;background:var(--plum);color:#fff;font-weight:600;padding:0 20px}
+#go:hover{background:#5f3f57}
+:is(button,a,#pw):focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+#gift #msg:empty{margin:0}#gift #msg{margin:10px auto 0;line-height:1.35}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header>
+<svg class="lights" aria-hidden="true"></svg>
+<h1>Boldog karácsonyt!</h1>
+<p>Az ajándékodhoz töltsd ki a keresztrejtvényt.</p>
+<svg id="scene" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><g id="t"><path d="M-4 0h8v-14h-8Z" fill="#5b4152"/><path d="M0-112Q8-86 24-74Q14-74 12-73Q20-52 35-42Q25-41 20-42Q28-22 44-10Q0 0-44-10Q-28-22-20-42Q-25-41-35-42Q-20-52-12-73Q-14-74-24-74Q-8-86 0-112Z" fill="#5a5a6c"/><path d="M0-112Q-8-86-24-74Q-12-78-6-86Q-2-94 0-112ZM-12-73Q-20-52-35-42Q-18-46-10-56Q-8-64-12-73ZM-20-42Q-28-22-44-10Q-22-15-12-26Q-12-36-20-42Z" fill="#f3dcd9"/></g>
+<radialGradient id="w"><stop stop-color="#ffd998" stop-opacity=".75"/><stop offset="1" stop-color="#ffd998" stop-opacity="0"/></radialGradient></defs>
+<circle cx="455" cy="112" r="34" fill="#fde6d2"/>
+<path d="M0 190Q170 90 350 172Q520 78 720 168Q900 92 1200 176V330H0Z" fill="#c08c99"/>
+<path d="M0 232Q240 150 520 222Q800 156 1200 226V330H0Z" fill="#dbb0b1"/>
+<g opacity=".62"><use href="#t" transform="translate(120 214)scale(.5)"/><use href="#t" transform="translate(168 208)scale(.62)"/><use href="#t" transform="translate(395 208)scale(.5)"/><use href="#t" transform="translate(910 204)scale(.58)"/><use href="#t" transform="translate(950 206)scale(.44)"/></g>
+<path d="M0 262Q300 214 640 256T1200 246V330H0Z" fill="#eed3cf"/>
+<circle cx="700" cy="232" r="96" fill="url(#w)"/>
+<path d="M724 148q-10-14 2-26t0-28" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
+<path d="M716 154h17v36h-17Z" fill="#6d4c56"/><path d="M713 149h23v8h-23Z" fill="#fff6f1"/>
+<path d="M650 198h100v62h-100Z" fill="#8a5f62"/><path d="M724 198h26v62h-26Z" fill="#744d54"/>
+<path d="M700 148L768 204Q762 211 754 206L700 164L646 206Q638 211 632 204Z" fill="#fff6f1"/><path d="M700 164L750 203H650Z" fill="#7d555b"/>
+<path d="M664 214h22v22h-22ZM730 214h13v20h-13Z" fill="#ffdc9c"/><path d="M675 214v22M664 225h22M736.500 214v20" stroke="#744d54" stroke-width="2.500"/><path d="M698 260v-34q9-9 18 0v34Z" fill="#54394a"/>
+<use href="#t" transform="translate(612 266)scale(.92)"/><use href="#t" transform="translate(575 272)scale(.66)"/><use href="#t" transform="translate(806 264)scale(.76)"/><use href="#t" transform="translate(250 268)scale(1.050)"/><use href="#t" transform="translate(196 274)scale(.74)"/><use href="#t" transform="translate(1040 268)scale(1.100)"/><use href="#t" transform="translate(1098 274)scale(.78)"/>
+<path d="M0 296Q260 252 600 286T1200 280V332H0Z" fill="#f8eeea"/>
+</svg>
+</header>
+<main>
+<div id="board"><input id="type" aria-label="Betűk beírása a kijelölt szóba" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next"><div id="grid"></div><p id="now" aria-live="polite"></p></div>
+<section id="gift">
+<div id="lid"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M78 56Q36 66 20 44T34 8Q62 6 80 52Q98 6 126 8T140 44T82 56Z" fill="#f6cdb8"/><path d="M76 52Q44 54 34 40T42 20Q60 22 76 52ZM84 52Q116 54 126 40T118 20Q100 22 84 52Z" fill="#dc9f8b"/><path d="M68 42h24q5 0 5 6v22H63V48q0-6 5-6Z" fill="#fbe0d2"/></svg></div>
+<div id="box"><div id="card">
+<h2>Megfejtés</h2>
+<div id="out" aria-label="A színes kockák betűi"></div>
+<form id="f"><input id="pw" aria-label="A megfejtett szó" placeholder="A megfejtett szó" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button id="go">Kinyitom</button></form>
+<p id="msg" role="status"></p>
+</div></div>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyJ3IjogW1siS0FLQcOTIiwgMiwgMywgMCwgIkZvcnLDsywgY3Nva2lzIGl0YWwiXSwgWyJDSVRST00iLCA0LCAyLCAwLCAiU2F2YW55w7osIHPDoXJnYSBnecO8bcO2bGNzIl0sIFsiU0FQS0EiLCA2LCAwLCAwLCAiVMOpbGVuIGEgZmVqZWRyZSBow7p6b2QiXSwgWyJNSUtVTMOBUyIsIDAsIDAsIDEsICJEZWNlbWJlciA2LcOhbiBjc29raXQgcmVqdCBhIGNzaXptw6FkYmEiXSwgWyJaT0tOSSIsIDAsIDMsIDEsICJMw6FicmEgdmFsw7MsIMOpcyBrYXLDoWNzb255cmEgaXMgbWluZGlnIGthcHN6IGVneSBww6FyYXQiXSwgWyJDVUtPUiIsIDAsIDUsIDEsICJFdHTFkWwgw6lkZXMgYSBzw7x0ZW3DqW55Il0sIFsiREnDkyIsIDAsIDcsIDEsICJBIGJlamdsaSBlZ3lpayBrbGFzc3ppa3VzIHTDtmx0ZWzDqWtlIl0sIFsiQ0lQxZAiLCA0LCAyLCAxLCAiTMOhYmJlbGksIGRlIG5lbSBjc2l6bWEiXSwgWyJURUEiLCA0LCA0LCAxLCAiRm9ycsOzIGl0YWwsIGZpbHRlcmLFkWwgaXMga8Opc3rDvGwiXSwgWyJNw4FLIiwgNCwgNywgMSwgIkFwcsOzLCBzw7Z0w6l0IG1hZywgZXogaXMgYmVqZ2xpYmUgdmFsw7MiXV0sICJrIjogW1syLCAzXSwgWzYsIDRdLCBbNCwgMF0sIFs1LCA3XSwgWzAsIDVdLCBbNiwgMF0sIFsxLCAzXSwgWzQsIDddXSwgInAiOiAia2FsYWNzb20ifQ=="),c=>c.charCodeAt(0))));
+const strip=s=>s.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cells=new Map(),id=(r,c)=>r*8+c;
+const words=D.w.map(([w,r,c,d,q])=>({d,q,ids:[...w].map((a,i)=>{const k=id(r+(d?i:0),c+(d?0:i));cells.set(k,{a,v:''});return k})}));
+words.sort((a,b)=>a.ids[0]-b.ids[0]||a.d-b.d);
+const nums=[...new Set(words.map(w=>w.ids[0]))],keys=D.k.map(([r,c])=>id(r,c));
+let cur=words[0],at=cur.ids[0],tries=0,flakes=60;
+$('grid').innerHTML=Array.from({length:64},(_,k)=>{if(!cells.has(k))return '<span></span>';const n=nums.indexOf(k)+1,y=keys.indexOf(k)+1;
+  return `<button class="c${y?' key':''}" id="b${k}" tabindex="-1" aria-label="${(k>>3)+1}. sor, ${k%8+1}. oszlop">${n?`<b>${n}</b>`:''}<span></span>${y?`<i>${y}</i>`:''}</button>`}).join('');
+$('out').innerHTML=keys.map((_,i)=>`<div class="c key"><span></span><i>${i+1}</i></div>`).join('');
+const solved=w=>w.ids.every(k=>strip(cells.get(k).v)===strip(cells.get(k).a));
+function paint(){
+  const good=new Set();words.filter(solved).forEach(w=>w.ids.forEach(k=>{good.add(k);cells.get(k).v=cells.get(k).a}));
+  cells.forEach((o,k)=>{const b=$('b'+k),l=b.classList;b.querySelector('span').textContent=o.v;l.toggle('on',cur.ids.includes(k));l.toggle('good',good.has(k));l.toggle('at',k===at)});
+  document.querySelectorAll('#out span').forEach((e,i)=>e.textContent=cells.get(keys[i]).v);
+  const t=words.every(solved)?'Kész is vagy! Lent vár a megfejtés.':`${nums.indexOf(cur.ids[0])+1}. ${cur.q} (${cur.ids.length})`;
+  if($('now').textContent!==t)$('now').textContent=t;
+  place();
+}
+// An across clue follows the selected square; a down clue stays above its word, so it never hides the letters just typed
+function place(){const c=$('b'+(cur.d?cur.ids[0]:at)),n=$('now'),x=c.offsetLeft+c.offsetWidth/2,w=n.offsetWidth,l=Math.max(0,Math.min(x-w/2,$('board').clientWidth-w));
+  n.style.left=l+'px';n.style.top=c.offsetTop-n.offsetHeight-10+'px';n.style.setProperty('--tip',x-l+'px')}
+const state=()=>({v:[...cells].map(([k,o])=>[k,o.v])});
+function save(){try{localStorage.setItem('rejtveny',JSON.stringify(state()))}catch{}window.claude?.hot?.snapshot?.(state)}
+function put(v){cells.get(at).v=v;save()}
+const move=n=>{const k=cur.ids[cur.ids.indexOf(at)+n];if(k!=null)at=k;return k!=null};
+function erase(){if(!cells.get(at).v)move(-1);put('');paint()}
+// The field always holds a few dots so that Backspace is reported on phone keyboards too
+const ty=$('type'),pad='........';let was=pad;
+const reset=()=>{ty.value=was=pad;ty.setSelectionRange(8,8)};
+const letter=c=>/^\p{L}$/u.test(c||'');
+ty.oninput=e=>{const v=ty.value.normalize('NFC'),l=v[v.length-1],p=was;was=v;
+  if(v.length<p.length)erase();
+  else if(letter(l)&&(v.length>p.length||!letter(p[p.length-1]))){put(l.toUpperCase());move(1);paint()}
+  if(!e.isComposing&&(v.length<4||v.length>40||/\s$/.test(v)))reset()};
+ty.onfocus=reset;
+const open=()=>{if(document.activeElement!==ty)ty.focus({preventScroll:true});else if(was.length<4)reset()};
+const turn=k=>{cur=words.find(w=>w!==cur&&w.ids.includes(k))||cur};
+$('grid').onmousedown=e=>e.preventDefault(); // keeps the keyboard open
+$('grid').onclick=e=>{const b=e.target.closest('.c');if(!b)return;const k=+b.id.slice(1);
+  if(k===at&&document.activeElement===ty)turn(k);else if(!cur.ids.includes(k))turn(k);at=k;open();paint()};
+function go(n){cur=words[(words.indexOf(cur)+n+words.length)%words.length];at=cur.ids.find(k=>!cells.get(k).v)??cur.ids[0];paint()}
+ty.onkeydown=e=>{const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
+  if(e.key==='Enter'){e.preventDefault();go(1)}else if(e.key===' '){e.preventDefault();turn(at);paint()}
+  else if(m){e.preventDefault();const t=at+m;if(cells.has(t)&&(Math.abs(m)===8||t>>3===at>>3)){cur=words.find(w=>w.ids.includes(t)&&w.ids.includes(at))||words.find(w=>w.ids.includes(t));at=t;paint()}}};
+// Coming back with the browser's back button closes the present again
+addEventListener('pageshow',()=>$('gift').classList.remove('opening'));
+$('f').onsubmit=e=>{e.preventDefault();if(strip($('pw').value)===D.p){document.activeElement?.blur();$('gift').classList.add('opening');setTimeout(()=>location.href='../for-you/',still?0:650);return}
+  tries++;$('msg').textContent=tries<2?'Ez még nem az. Nézd meg újra a színes kockákat.':'Segítek: „Kis karácsony, nagy karácsony, kisült-e már a…?”'};
+$('pw').oninput=()=>$('msg').textContent='';
+// fairy lights
+function lights(s){const w=s.clientWidth;if(!w)return;const n=Math.max(2,Math.round(w/260)),L=w/n;let p='M0 4',b='';
+  for(let i=0;i<n;i++){p+=`Q${(i+.5)*L} 58 ${(i+1)*L} 4`;for(let j=0;j<6;j++){const t=(j+.5)/6,x=(i+t)*L,y=8+2*t*(1-t)*54,k=i*6+j;
+    b+=`<g class="glow" style="animation-delay:${-(k*2.3%8)}s"><circle cx="${x}" cy="${y}" r="13" fill="#ffd79a" opacity=".2"/><circle cx="${x}" cy="${y}" r="7" fill="#ffd79a" opacity=".3"/><circle cx="${x}" cy="${y}" r="3" fill="#fff1d6"/></g>`}}
+  s.innerHTML=`<path d="${p}" fill="none" stroke="#3f3150" stroke-width="1.5"/>`+b}
+const ro=new ResizeObserver(es=>es.forEach(e=>lights(e.target)));document.querySelectorAll('.lights').forEach(s=>ro.observe(s));
+// snow
+const cv=$('snow'),g=cv.getContext('2d');let W=0,H=0;const fl=Array.from({length:130},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2,s:Math.random()*6}));
+function size(){const q=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0);if(still)snow(0)}
+let last=0;function snow(t){const dt=Math.min(50,t-last||16);last=t;g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.8)';g.beginPath();
+  for(let i=0;i<flakes;i++){const f=fl[i];if(!still){f.y+=(.5+f.r)*dt*.012/H;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}const x=f.x*W+Math.sin(t/2200+f.s)*16,y=f.y*H;g.moveTo(x+f.r,y);g.arc(x,y,f.r,0,7)}
+  g.fill();if(!still)requestAnimationFrame(snow)}
+addEventListener('resize',size);size();if(!still)requestAnimationFrame(snow);
+function start(d){let s=d;if(!s?.v)try{s=JSON.parse(localStorage.getItem('rejtveny'))}catch{}
+  s?.v?.forEach?.(([k,v])=>{if(cells.has(k))cells.get(k).v=String(v).slice(0,1)});paint()}
+const po=new ResizeObserver(place);po.observe($('board'));document.fonts?.ready.then(place);
+paint();window.claude?.hot?.ready?window.claude.hot.ready(start):start({});
+}</script></body></html>
