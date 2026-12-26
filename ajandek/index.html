@@ -39,14 +39,22 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .c.at{box-shadow:0 0 0 2px var(--plum)}
 #gift{text-align:center;margin-top:108px}
 .bird{position:absolute;right:0;bottom:43px;width:92px;height:60px}
-/* starts off screen, waits a second for the video, then loops right to left */
-#roll{align-self:stretch;margin:6px -16px 0;overflow:hidden;white-space:nowrap;font:400 clamp(46px,12vw,72px)/1.4 "Sacramento",cursive}
-#roll{text-align:left}#roll span{display:inline-block;animation:roll 8s 1s linear infinite backwards}
+/* the robin tows the ribbon right to left; it waits a second for the video first */
+#roll{align-self:stretch;margin:0 -16px;overflow:hidden;text-align:left}
+#roll svg{display:inline-block;vertical-align:top;width:clamp(330px,36vw,450px);height:auto;animation:roll 16s 1s linear infinite backwards}
+#roll text{font:400 36px "Sacramento",cursive;fill:#fff}
 @keyframes roll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+/* 113 bpm: a pair of beats lasts 1.062s; --at lines the sparkles up with the video's clock */
+.wing{transform-origin:0 -52px;animation:flap .2655s infinite alternate ease-in-out}
+@keyframes flap{to{transform:scaleY(-.4)}}
+.sp{fill:#fff3d6;opacity:0}
+.beat .sp{animation:spark 1.062s var(--at) infinite ease-out}
+.beat .sp.b{animation-delay:calc(var(--at) - .531s)}
+@keyframes spark{0%{opacity:1;transform:scale(1.250)}55%,100%{opacity:0;transform:scale(.2)rotate(45deg)}}
 /* the present: lid with a bow, ribbon down the box, card in front */
-#lid{position:relative;z-index:1;height:46px;border-radius:7px;background:linear-gradient(90deg,transparent calc(50% - 17px),#96363a 0 calc(50% + 17px),transparent 0),linear-gradient(#a07a78,#8a6564);box-shadow:0 5px 0 #0000001f;transform-origin:100% 100%;transition:transform .6s ease-in}
+#lid{position:relative;z-index:1;height:46px;border-radius:7px;background:linear-gradient(90deg,transparent calc(50% - 17px),#c5352d 0 calc(50% + 17px),transparent 0),linear-gradient(#a07a78,#8a6564);box-shadow:0 5px 0 #0000001f;transform-origin:100% 100%;transition:transform .6s ease-in}
 #lid svg:not(.bird){position:absolute;left:50%;bottom:45px;width:160px;height:70px;margin-left:-80px}
-#box{margin:0 9px;padding:28px 13px 26px;border-radius:0 0 10px 10px;background:linear-gradient(90deg,transparent calc(50% - 17px),#87303a 0 calc(50% + 17px),transparent 0),linear-gradient(90deg,#b08a86,#997270)}
+#box{margin:0 9px;padding:28px 13px 26px;border-radius:0 0 10px 10px;background:linear-gradient(90deg,transparent calc(50% - 17px),#b52e27 0 calc(50% + 17px),transparent 0),linear-gradient(90deg,#b08a86,#997270)}
 #card{background:#fffaf7;border-radius:10px;padding:16px 12px 14px;box-shadow:0 3px 12px #3a3b4133}
 #gift h2{font-size:30px;margin-bottom:14px}
 .opening #lid{transform:translateY(-60px) rotate(11deg)}
@@ -99,7 +107,7 @@ form{display:flex;gap:8px}
 <main>
 <div id="board"><input id="type" aria-label="Betűk beírása a kijelölt szóba" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next"><div id="grid"></div><p id="now" aria-live="polite"></p></div>
 <section id="gift">
-<div id="lid"><svg class="bird" viewBox="-70 -100 160 104" aria-hidden="true"><use href="#r" transform="scale(-1 1)"/></svg><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M78 56Q36 66 20 44T34 8Q62 6 80 52Q98 6 126 8T140 44T82 56Z" fill="#a03f42"/><path d="M76 52Q44 54 34 40T42 20Q60 22 76 52ZM84 52Q116 54 126 40T118 20Q100 22 84 52Z" fill="#742a30"/><path d="M68 42h24q5 0 5 6v22H63V48q0-6 5-6Z" fill="#ad5050"/></svg></div>
+<div id="lid"><svg class="bird" viewBox="-70 -100 160 104" aria-hidden="true"><use href="#r" transform="scale(-1 1)"/></svg><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M78 56Q36 66 20 44T34 8Q62 6 80 52Q98 6 126 8T140 44T82 56Z" fill="#cf3d32"/><path d="M76 52Q44 54 34 40T42 20Q60 22 76 52ZM84 52Q116 54 126 40T118 20Q100 22 84 52Z" fill="#9f2620"/><path d="M68 42h24q5 0 5 6v22H63V48q0-6 5-6Z" fill="#e0523f"/></svg></div>
 <div id="box"><div id="card">
 <h2>Megfejtés</h2>
 <div id="out" aria-label="A színes kockák betűi"></div>
@@ -113,10 +121,18 @@ form{display:flex;gap:8px}
 <div><h2 id="wt" tabindex="-1">Jó ünneplést!</h2>
 <p>Muhahaha.</p>
 <div id="vid"><div id="yt"></div></div>
-<div id="roll" lang="en"><span>You’ve been Rickrolled!</span></div>
 <p id="tap" role="status" hidden>Koppints a videóra, és indul a zene.</p>
 <a id="play" target="_blank" rel="noopener" hidden>Indulhat a zene</a>
-<button id="back">Vissza a rejtvényhez</button></div>
+<button id="back">Vissza a rejtvényhez</button>
+<div id="roll" lang="en"><svg viewBox="0 0 450 112" role="img" aria-label="You’ve been Rickrolled!">
+<path d="M13 35C-2 64 28 94 62 90S100 72 122 66" fill="none" stroke="#c5352d" stroke-width="3" stroke-linecap="round"/>
+<path d="M118 66C122 50 126 42 136 40C186 24 232 60 284 45S380 26 440 42L426 65L442 86C384 70 338 74 290 88S186 68 136 84C126 82 122 78 118 66Z" fill="#c5352d"/>
+<path d="M134 45C186 29 232 65 284 50S380 31 432 46M134 79C186 63 236 98 290 83S384 65 432 80" fill="none" stroke="#e8705c" stroke-width="1.200"/>
+<path id="rt" d="M136 72C186 56 234 91 286 77S378 58 432 72" fill="none"/>
+<text><textPath href="#rt" startOffset="49%" text-anchor="middle">You’ve been Rickrolled!</textPath></text>
+<g transform="translate(52 84)scale(-.6 .6)"><path class="wing" d="M14-70C18-100 6-122-10-134C-22-112-20-90-8-66Z" fill="#56676e"/><path d="M-40-54L-86-82L-77-84L-74-91L-32-68Z" fill="#33413f"/><path d="M-44-52C-44-24-22-12 2-12C28-12 44-28 44-56C44-80 30-92 12-92C-12-92-44-76-44-52Z" fill="#efe4da"/><path d="M-45-54C-44-28-28-14-6-12C-2-30-10-46-24-58Z" fill="#c4936c"/><path d="M12-80C26-86 41-76 44-60C46-46 41-34 35-27L30-31L25-24L20-30L14-25L10-32C4-46 4-68 12-80Z" fill="#96363a"/><path d="M43-71C41-88 27-98 10-98C-14-98-34-80-52-57C-40-49-26-47-14-51C-1-56 2-70 14-77C24-82 35-79 43-71Z" fill="#34464e"/><path d="M42-78L66-83L43-67Z" fill="#1d3138"/><path d="M-8-88l-9 7M4-93l-9 6M-20-78l-9 8M-4-78l-9 7M14-92l-8 5M-16-66l-9 6" stroke="#7f9196" stroke-width="1.500" stroke-linecap="round"/><path d="M16-62l-2 9M25-56l-2 9M34-58l-1 9M18-46l-2 8M28-42l-2 8M37-46l-2 8" stroke="#c4807a" stroke-width="1.500" stroke-linecap="round"/><path d="M-30-40l4 9M-20-34l4 9M-24-48l4 8M2-34l2 9M-4-44l2 8M10-22l2 6" stroke="#a98f80" stroke-width="1.300" stroke-linecap="round"/><circle cx="28" cy="-75" r="7" fill="#fffaf5"/><circle cx="29" cy="-75" r="3.600" fill="#14242a"/><circle cx="30.200" cy="-76.200" r="1.100" fill="#fff"/><path class="wing" d="M10-54C0-86-20-116-52-132C-52-110-50-80-32-50C-18-40 2-42 10-54Z" fill="#8d5a43"/><path class="wing" d="M-4-58C-14-82-28-102-44-116M-14-54C-24-74-34-90-46-100M-23-51C-30-64-38-74-47-82" fill="none" stroke="#1d3138" stroke-width="2.200" stroke-linecap="round"/></g>
+<g transform="translate(136 40)scale(1.1)"><path class="sp" d="M0-9Q1.200-1.200 9 0Q1.200 1.200 0 9Q-1.200 1.200-9 0Q-1.200-1.200 0-9Z"/></g><g transform="translate(172 88)scale(0.8)"><path class="sp b" d="M0-9Q1.200-1.200 9 0Q1.200 1.200 0 9Q-1.200 1.200-9 0Q-1.200-1.200 0-9Z"/></g><g transform="translate(205 42)scale(0.9)"><path class="sp" d="M0-9Q1.200-1.200 9 0Q1.200 1.200 0 9Q-1.200 1.200-9 0Q-1.200-1.200 0-9Z"/></g><g transform="translate(243 94)scale(1.1)"><path class="sp b" d="M0-9Q1.200-1.200 9 0Q1.200 1.200 0 9Q-1.200 1.200-9 0Q-1.200-1.200 0-9Z"/></g><g transform="translate(276 46)scale(0.8)"><path class="sp" d="M0-9Q1.200-1.200 9 0Q1.200 1.200 0 9Q-1.200 1.200-9 0Q-1.200-1.200 0-9Z"/></g><g transform="translate(312 82)scale(1)"><path class="sp b" d="M0-9Q1.200-1.200 9 0Q1.200 1.200 0 9Q-1.200 1.200-9 0Q-1.200-1.200 0-9Z"/></g><g transform="translate(343 30)scale(1.2)"><path class="sp" d="M0-9Q1.200-1.200 9 0Q1.200 1.200 0 9Q-1.200 1.200-9 0Q-1.200-1.200 0-9Z"/></g><g transform="translate(376 80)scale(0.8)"><path class="sp b" d="M0-9Q1.200-1.200 9 0Q1.200 1.200 0 9Q-1.200 1.200-9 0Q-1.200-1.200 0-9Z"/></g><g transform="translate(408 34)scale(1)"><path class="sp" d="M0-9Q1.200-1.200 9 0Q1.200 1.200 0 9Q-1.200 1.200-9 0Q-1.200-1.200 0-9Z"/></g><g transform="translate(438 84)scale(0.9)"><path class="sp b" d="M0-9Q1.200-1.200 9 0Q1.200 1.200 0 9Q-1.200 1.200-9 0Q-1.200-1.200 0-9Z"/></g></svg></div>
+</div>
 </section>
 <script>{
 const $=i=>document.getElementById(i),D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyJ3IjogW1siS0FLQcOTIiwgMiwgMywgMCwgIkZvcnLDsywgY3Nva2lzIGl0YWwiXSwgWyJDSVRST00iLCA0LCAyLCAwLCAiU2F2YW55w7osIHPDoXJnYSBnecO8bcO2bGNzIl0sIFsiU0FQS0EiLCA2LCAwLCAwLCAiVMOpbGVuIGEgZmVqZWRyZSBow7p6b2QiXSwgWyJNSUtVTMOBUyIsIDAsIDAsIDEsICJEZWNlbWJlciA2LcOhbiBjc29raXQgcmVqdCBhIGNzaXptw6FkYmEiXSwgWyJaT0tOSSIsIDAsIDMsIDEsICJMw6FicmEgdmFsw7MsIMOpcyBrYXLDoWNzb255cmEgaXMgbWluZGlnIGthcHN6IGVneSBww6FyYXQiXSwgWyJDVUtPUiIsIDAsIDUsIDEsICJFdHTFkWwgw6lkZXMgYSBzw7x0ZW3DqW55Il0sIFsiREnDkyIsIDAsIDcsIDEsICJBIGJlamdsaSBlZ3lpayBrbGFzc3ppa3VzIHTDtmx0ZWzDqWtlIl0sIFsiQ0lQxZAiLCA0LCAyLCAxLCAiTMOhYmJlbGksIGRlIG5lbSBjc2l6bWEiXSwgWyJURUEiLCA0LCA0LCAxLCAiRm9ycsOzIGl0YWwsIGZpbHRlcmLFkWwgaXMga8Opc3rDvGwiXSwgWyJNw4FLIiwgNCwgNywgMSwgIkFwcsOzLCBzw7Z0w6l0IG1hZywgZXogaXMgYmVqZ2xpYmUgdmFsw7MiXV0sICJrIjogW1syLCAzXSwgWzYsIDRdLCBbNCwgMF0sIFs1LCA3XSwgWzAsIDVdLCBbNiwgMF0sIFsxLCAzXSwgWzQsIDddXSwgInAiOiAia2FsYWNzb20iLCAidSI6ICJodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PWRRdzR3OVdnWGNRIn0="),c=>c.charCodeAt(0))));
@@ -168,7 +184,8 @@ $('play').href=D.u;
 // The official player loads in advance, so the tap on Kinyitom can start it at once
 let yt=null,ready=false,playing=false,failed=false,late=0;
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:new URL(D.u).searchParams.get('v'),playerVars:{playsinline:1,rel:0},
-  events:{onReady:()=>{ready=true;if(!$('win').hidden)yt.playVideo()},onError:noVideo,onStateChange:e=>{playing=e.data===1;if(playing){$('tap').hidden=true;clearTimeout(late)}}}})};
+  events:{onReady:()=>{ready=true;if(!$('win').hidden)yt.playVideo()},onError:noVideo,onStateChange:e=>{playing=e.data===1;beat();if(playing){$('tap').hidden=true;clearTimeout(late)}}}})};
+function beat(){const r=$('roll');r.classList.remove('beat');if(playing){void r.offsetWidth;r.style.setProperty('--at',-(yt.getCurrentTime()%1.062)+'s');r.classList.add('beat')}}
 function noVideo(){failed=true;$('vid').hidden=true;$('tap').hidden=true;$('play').hidden=false}
 const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=noVideo;document.head.append(api);
 function reveal(){document.activeElement?.blur();$('win').hidden=false;document.body.classList.add('party');flakes=still?60:130;
